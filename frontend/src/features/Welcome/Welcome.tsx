@@ -24,11 +24,13 @@ import FamilyRestroomIcon from "@mui/icons-material/FamilyRestroom";
 import LoginIcon from "@mui/icons-material/Login";
 import MonitorHeartIcon from "@mui/icons-material/MonitorHeart";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import PlayCircleOutlineRoundedIcon from "@mui/icons-material/PlayCircleOutlineRounded";
 import ShieldIcon from "@mui/icons-material/Shield";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import VaccinesIcon from "@mui/icons-material/Vaccines";
 import WaterDropIcon from "@mui/icons-material/WaterDrop";
 import Footer from "../../components/layout/Footer/Footer";
+import { APP_TUTORIAL_VIDEO_URL } from "../../constants/videos";
 import { ButtonBase } from "../../components/ui/Buttons/ButtonBase";
 import { ConfigRow } from "../../components/ui/ConfigRow";
 import useLanguage from "../../hooks/useLanguage";
@@ -47,10 +49,12 @@ export default function Welcome() {
   const navigate = useNavigate();
   const { t } = useLanguage("welcome");
 
+  // Ordenados igual que las secciones de la página.
   const navLinks = [
     { label: t("nav.benefits"), href: "#beneficios" },
-    { label: t("nav.how"), href: "#como-funciona" },
     { label: t("nav.path"), href: "#camino" },
+    { label: t("nav.how"), href: "#como-funciona" },
+    { label: t("nav.tutorial"), href: "#tutorial" },
     { label: t("nav.faq"), href: "#faq" },
   ];
 
@@ -220,8 +224,14 @@ export default function Welcome() {
 
             <Stack
               direction="row"
-              spacing={3}
-              sx={{ display: { xs: "none", lg: "flex" } }}
+              spacing={{ lg: 0.5, xl: 1 }}
+              sx={{
+                display: { xs: "none", lg: "flex" },
+                alignItems: "center",
+                justifyContent: "center",
+                flex: 1,
+                px: { lg: 2, xl: 3 },
+              }}
               component="nav"
               aria-label="Secciones de la página"
             >
@@ -235,7 +245,16 @@ export default function Welcome() {
                     color: "text.secondary",
                     textDecoration: "none",
                     fontWeight: 600,
-                    "&:hover": { color: "primary.main" },
+                    whiteSpace: "nowrap",
+                    px: { lg: 1, xl: 1.5 },
+                    py: 0.75,
+                    borderRadius: 2,
+                    transition:
+                      "color 0.2s ease, background-color 0.2s ease",
+                    "&:hover": {
+                      color: "primary.main",
+                      bgcolor: "action.hover",
+                    },
                   }}
                 >
                   {link.label}
@@ -252,6 +271,17 @@ export default function Welcome() {
               >
                 <ConfigRow />
               </Box>
+              <IconButton
+                component="a"
+                href="#tutorial"
+                aria-label={t("nav.tutorial")}
+                sx={{
+                  display: { xs: "inline-flex", lg: "none" },
+                  color: "text.primary",
+                }}
+              >
+                <PlayCircleOutlineRoundedIcon />
+              </IconButton>
               <IconButton
                 component="a"
                 href="/login"
@@ -956,6 +986,114 @@ export default function Welcome() {
                 </Grid>
               ))}
             </Grid>
+          </Container>
+        </Box>
+
+        {/* Tutorial */}
+        <Box
+          component="section"
+          id="tutorial"
+          sx={{ py: { xs: 7, md: 10 }, ...SECTION_SCROLL_MARGIN }}
+          aria-labelledby="tutorial-title"
+        >
+          <Container maxWidth="lg">
+            <Stack
+              spacing={1.5}
+              sx={{ alignItems: "center", textAlign: "center", mb: 5 }}
+            >
+              <Typography
+                variant="overline"
+                sx={{ fontWeight: 700, color: accentColor }}
+              >
+                {t("tutorial.eyebrow")}
+              </Typography>
+              <Typography
+                id="tutorial-title"
+                component="h2"
+                variant="h3"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: { xs: "1.85rem", md: "2.5rem" },
+                }}
+              >
+                {t("tutorial.title")}
+              </Typography>
+              <Typography
+                variant="body1"
+                color="text.secondary"
+                sx={{ maxWidth: 640 }}
+              >
+                {t("tutorial.subtitle")}
+              </Typography>
+            </Stack>
+
+            <Card
+              elevation={8}
+              sx={{
+                maxWidth: 960,
+                mx: "auto",
+                p: { xs: 1, sm: 1.5 },
+                borderRadius: 3,
+                bgcolor: "background.paper",
+                overflow: "hidden",
+                "&:hover": { transform: "none" },
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={0.75}
+                sx={{ px: 1, py: 1 }}
+                aria-hidden="true"
+              >
+                {["#ff5f57", "#febc2e", "#28c840"].map((color) => (
+                  <Box
+                    key={color}
+                    sx={{
+                      width: 11,
+                      height: 11,
+                      borderRadius: "50%",
+                      bgcolor: color,
+                    }}
+                  />
+                ))}
+              </Stack>
+              <Box
+                sx={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: "16 / 9",
+                  borderRadius: 2,
+                  overflow: "hidden",
+                  bgcolor: "#000",
+                }}
+              >
+                <Box
+                  component="video"
+                  src={APP_TUTORIAL_VIDEO_URL}
+                  poster={dashboard}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    display: "block",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                >
+                  {t("tutorial.fallback")}
+                </Box>
+              </Box>
+            </Card>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: "block", textAlign: "center", mt: 1.5 }}
+            >
+              {t("tutorial.caption")}
+            </Typography>
           </Container>
         </Box>
 

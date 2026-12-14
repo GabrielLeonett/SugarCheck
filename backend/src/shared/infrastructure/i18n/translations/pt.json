@@ -183,5 +183,10 @@
   "EXPORT_ZONE_THIGH_LEFT": "Coxa esquerda",
   "EXPORT_ZONE_GLUTE_RIGHT": "Glúteo direito",
   "EXPORT_ZONE_GLUTE_LEFT": "Glúteo esquerdo",
-  "EXPORT_INVALID_DATE_RANGE": "O intervalo de datas é inválido. A data inicial deve ser anterior ou igual à final"
+  "EXPORT_INVALID_DATE_RANGE": "O intervalo de datas é inválido. A data inicial deve ser anterior ou igual à final",
+
+  "PAYMENT_PROVIDER_NOT_CONFIGURED": "O provedor de pagamento não está configurado. Tente novamente mais tarde",
+  "ALREADY_SUBSCRIBED": "Você já possui uma assinatura paga ativa",
+  "INVALID_CHECKOUT_SESSION": "A sessão de pagamento é inválida ou expirou",
+  "SUBSCRIPTION_NOT_FOUND": "Nenhuma assinatura foi encontrada para sua conta"
 }

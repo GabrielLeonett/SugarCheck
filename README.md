@@ -14,6 +14,7 @@ El control de la glucosa y la administración de insulina puede ser un proceso e
 * 🧙‍♂️ **El Gran Oráculo (Asistente Inteligente):** Un chat interactivo donde el niño puede hacer preguntas rápidas sobre su energía, qué comer o recibir mensajes de motivación del "Oráculo Azul".
 * 👤 **Perfil del Guerrero (Gamificación):** Sistema de niveles, rachas de victorias y personalización de avatares y armaduras.
 * ⚙️ **Configuración de la Orden (Control Parental):** Área protegida para que los padres configuren "Guardianes" (contactos de emergencia), ajusten dosis médicas, vinculen sensores y programen "Recordatorios de Batalla" (alarmas).
+* 💳 **Planes de la Orden (Suscripción):** Plan Gratis y plan Premium de 2 USD al mes con pago seguro mediante Stripe Checkout. Consulta [docs/PAYMENTS.md](docs/PAYMENTS.md).
 
 ## 📁 Estructura del proyecto
 

@@ -29,7 +29,7 @@ function buildResponse() {
 }
 
 describe('ExportController', () => {
-  let useCase: { run: jest.Mock };
+  let useCase: { run: jest.Mock; getFirstRecordDate: jest.Mock };
   let csvExporter: {
     export: jest.Mock;
     contentType: string;
@@ -48,6 +48,11 @@ describe('ExportController', () => {
     useCase = {
       run: jest.fn().mockResolvedValue(
         Result.ok<MedicalExportData, ErrorAbstract>(buildExportData()),
+      ),
+      getFirstRecordDate: jest.fn().mockResolvedValue(
+        Result.ok<Date | null, ErrorAbstract>(
+          new Date(2026, 9, 1, 0, 0, 0),
+        ),
       ),
     };
     csvExporter = {
@@ -128,6 +133,15 @@ describe('ExportController', () => {
       from: '2026-10-01',
       to: '2026-10-27',
     });
+  });
+
+  test('devuelve la fecha del primer registro médico', async () => {
+    const result = await controller.getFirstRecordDate(request);
+
+    expect(useCase.getFirstRecordDate).toHaveBeenCalledWith({
+      userId: 'user-1',
+    });
+    expect(result).toEqual({ date: '2026-10-01' });
   });
 
   test('usa el idioma de la cabecera Accept-Language', async () => {

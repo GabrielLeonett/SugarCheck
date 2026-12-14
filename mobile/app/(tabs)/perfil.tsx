@@ -35,6 +35,7 @@ import type {
   CorrectionSchemaItem,
 } from '@/src/types';
 import { usePreferenceConfig } from '@/src/stores/preferenceStore';
+import { useSubscriptionStore } from '@/src/stores/subscriptionStore';
 import {
   showConfirmAlert,
   showErrorAlert,
@@ -42,7 +43,7 @@ import {
 } from '@/src/stores/systemAlertStore';
 
 export default function PerfilScreen() {
-  const { t } = useTranslation(['profile', 'common', 'auth']);
+  const { t } = useTranslation(['profile', 'common', 'auth', 'payments']);
   const { colors, isDark, mode, toggleTheme, setMode } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -54,6 +55,8 @@ export default function PerfilScreen() {
   const saveGuestRecord = useGuestStore((s) => s.saveRecord);
   const setPendingImport = useGuestStore((s) => s.setPendingImport);
   const { preference, load: loadPrefs, save: savePrefs } = usePreferenceConfig();
+  const subscription = useSubscriptionStore((s) => s.subscription);
+  const loadSubscription = useSubscriptionStore((s) => s.load);
 
   const [contacts, setContacts] = useState<ContactEmergenceData[]>([]);
   const [showContactModal, setShowContactModal] = useState(false);
@@ -107,6 +110,14 @@ export default function PerfilScreen() {
     loadContacts();
     loadPrefs();
   }, [loadContacts, loadPrefs]);
+
+  useEffect(() => {
+    if (!isGuestMode) {
+      loadSubscription().catch(() => {
+        // El plan se reintenta al abrir la pantalla de planes.
+      });
+    }
+  }, [isGuestMode, loadSubscription]);
 
   useEffect(() => {
     if (preference) {
@@ -496,6 +507,42 @@ export default function PerfilScreen() {
           <ThemedText type="h6" style={styles.userName}>
             {authUser?.name || guestProfile?.name}
           </ThemedText>
+          {!isGuestMode && subscription && (
+            <View
+              style={[
+                styles.planBadge,
+                {
+                  backgroundColor: subscription.isPremium
+                    ? colors.primary.main
+                    : colors.primary[100],
+                },
+              ]}
+            >
+              <FontAwesome
+                name="star"
+                size={11}
+                color={
+                  subscription.isPremium
+                    ? colors.primary.contrastText
+                    : colors.primary[700]
+                }
+              />
+              <ThemedText
+                style={[
+                  styles.planBadgeText,
+                  {
+                    color: subscription.isPremium
+                      ? colors.primary.contrastText
+                      : colors.primary[700],
+                  },
+                ]}
+              >
+                {subscription.isPremium
+                  ? t('payments:premiumPlan')
+                  : t('payments:freePlan')}
+              </ThemedText>
+            </View>
+          )}
           <ThemedText muted>{authUser?.email || (isGuestMode ? t('auth:continueGuest') : '')}</ThemedText>
         </View>
 
@@ -773,6 +820,20 @@ export default function PerfilScreen() {
         <ReminderSettingsCard basalSchemas={preference?.basalSchemas} />
 
         {!isGuestMode && <ExportDataCard />}
+
+        {!isGuestMode && (
+          <Card style={styles.card}>
+            <SectionHeader title={t('payments:profileTitle')} icon="star" />
+            <ThemedText muted style={styles.clinicalDescription}>
+              {t('payments:profileDescription')}
+            </ThemedText>
+            <Button
+              title={t('payments:viewPlans')}
+              onPress={() => router.push('/planes' as never)}
+              style={styles.inlineButton}
+            />
+          </Card>
+        )}
 
         <Card style={styles.card}>
           <SectionHeader title={t('profile:legal')} icon="balance-scale" />
@@ -1114,6 +1175,17 @@ const styles = StyleSheet.create({
   avatarActions: { flexDirection: 'row', gap: 12, marginTop: 4 },
   avatarActionButton: { flex: 1, paddingHorizontal: 8 },
   userName: { marginTop: 8 },
+  planBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    marginTop: 6,
+    marginBottom: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  planBadgeText: { fontSize: 11, fontWeight: '700' },
   card: { padding: 20, marginBottom: 12 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   sectionTitle: { marginLeft: 8, fontSize: 16 },

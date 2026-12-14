@@ -196,5 +196,10 @@
   "EXPORT_ZONE_THIGH_LEFT": "Muslo izquierdo",
   "EXPORT_ZONE_GLUTE_RIGHT": "Glúteo derecho",
   "EXPORT_ZONE_GLUTE_LEFT": "Glúteo izquierdo",
-  "EXPORT_INVALID_DATE_RANGE": "El rango de fechas no es válido. La fecha inicial debe ser anterior o igual a la final"
+  "EXPORT_INVALID_DATE_RANGE": "El rango de fechas no es válido. La fecha inicial debe ser anterior o igual a la final",
+
+  "PAYMENT_PROVIDER_NOT_CONFIGURED": "La pasarela de pago no está configurada. Intenta de nuevo más tarde",
+  "ALREADY_SUBSCRIBED": "Ya tienes una suscripción de pago activa",
+  "INVALID_CHECKOUT_SESSION": "La sesión de pago no es válida o ya expiró",
+  "SUBSCRIPTION_NOT_FOUND": "No se encontró una suscripción asociada a tu cuenta"
 }

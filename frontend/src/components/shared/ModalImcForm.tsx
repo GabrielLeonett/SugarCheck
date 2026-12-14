@@ -6,13 +6,26 @@ import useLanguage from '../../hooks/useLanguage';
 import type { ImcRecord } from '../../data/recordsMock';
 import { useEffect, useState } from 'react';
 
+const PESO_MIN = 0.2;
+const PESO_MAX = 500;
+const ALTURA_MIN = 25;
+const ALTURA_MAX = 250;
+
+const parseDecimal = (value: string) => Number(value.replace(',', '.'));
+
 const imcSchema = z.object({
   peso: z.string()
     .min(1, 'El peso es obligatorio')
-    .refine((val) => !isNaN(Number(val)) && Number(val) > 0 && Number(val) < 700, 'Ingresa un peso válido (kg)'),
+    .refine((val) => {
+      const parsed = parseDecimal(val);
+      return !isNaN(parsed) && parsed >= PESO_MIN && parsed <= PESO_MAX;
+    }, 'Ingresa un peso válido entre 0,20 y 500 kg'),
   altura: z.string()
     .min(1, 'La talla es obligatoria')
-    .refine((val) => !isNaN(Number(val)) && Number(val) > 0 && Number(val) < 280, 'Ingresa una talla válida (cm)'),
+    .refine((val) => {
+      const parsed = parseDecimal(val);
+      return !isNaN(parsed) && parsed >= ALTURA_MIN && parsed <= ALTURA_MAX;
+    }, 'Ingresa una talla válida entre 25 y 250 cm'),
   fecha: z.string().min(1, 'La fecha es obligatoria'),
 });
 
@@ -73,7 +86,11 @@ export default function ModalImcForm({
   const onSubmit = async (data: ImcFormData) => {
     setSaving(true);
     try {
-      const result = await onSave({ peso: Number(data.peso), altura: Number(data.altura), fecha: data.fecha });
+      const result = await onSave({
+        peso: parseDecimal(data.peso),
+        altura: parseDecimal(data.altura),
+        fecha: data.fecha,
+      });
       if (result !== false) onClose();
     } finally {
       setSaving(false);
@@ -116,7 +133,10 @@ export default function ModalImcForm({
           margin="normal"
           label={t('weightLabel')}
           type="number"
-          slotProps={{ input: { endAdornment: <span>Kg</span> } }}
+          slotProps={{
+            input: { endAdornment: <span>Kg</span> },
+            htmlInput: { min: PESO_MIN, max: PESO_MAX, step: 0.01 },
+          }}
           error={!!errors.peso}
           helperText={errors.peso?.message}
         />
@@ -127,7 +147,10 @@ export default function ModalImcForm({
           margin="normal"
           label={t('heightLabel')}
           type="number"
-          slotProps={{ input: { endAdornment: <span>cm</span> } }}
+          slotProps={{
+            input: { endAdornment: <span>cm</span> },
+            htmlInput: { min: ALTURA_MIN, max: ALTURA_MAX, step: 1 },
+          }}
           error={!!errors.altura}
           helperText={errors.altura?.message}
         />

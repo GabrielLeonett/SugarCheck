@@ -1,7 +1,10 @@
-import { IconButton, AppBar, Box, Toolbar, Typography, Avatar } from "@mui/material";
+import { IconButton, AppBar, Box, Toolbar, Typography, Avatar, Chip } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
+import StarIcon from "@mui/icons-material/Star";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import type { NavItemWithSubmenu } from "../../../types/types";
 
 // ✅ Import correcto del contexto
@@ -15,11 +18,18 @@ import { usePreferenceConfig } from "../../../hooks/usePreferenceConfig";
 import { useAuthStore } from "../../../stores/authStore";
 import { AVATAR_MAP } from "../../../constants/avatars";
 import NotificationsDropdown from "../../shared/NotificationsDropdown";
+import { useSubscriptionStore } from "../../../stores/subscriptionStore";
+import useLanguage from "../../../hooks/useLanguage";
 
 
 function Navbar() {
   const {preference} = usePreferenceConfig();
   const accessToken = useAuthStore((state) => state.accessToken);
+  const navigate = useNavigate();
+  const { t: tPayments } = useLanguage("payments");
+  const subscription = useSubscriptionStore((state) => state.subscription);
+  const loadSubscription = useSubscriptionStore((state) => state.load);
+  const resetSubscription = useSubscriptionStore((state) => state.reset);
   const avatarSrc = preference?.profileImg && AVATAR_MAP[preference.profileImg]
     ? AVATAR_MAP[preference.profileImg]
     : undefined;
@@ -29,6 +39,16 @@ function Navbar() {
     profileMenuOpen, setProfileMenuOpen, navItems,
     handleDrawerToggle, handleNavClick, userInitials, drawerOpen
   } = useNavbar();
+
+  useEffect(() => {
+    if (!accessToken) {
+      resetSubscription();
+      return;
+    }
+    loadSubscription().catch(() => {
+      // El perfil de planes mostrará el error si el usuario intenta gestionar.
+    });
+  }, [accessToken, loadSubscription, resetSubscription]);
  
   // no mira esto tiene un hook especial
   return (
@@ -98,6 +118,16 @@ function Navbar() {
           >
             {accessToken && (
               <>
+                {subscription && (
+                  <Chip
+                    icon={<StarIcon />}
+                    label={subscription.isPremium ? tPayments("premiumPlan") : tPayments("freePlan")}
+                    color={subscription.isPremium ? "primary" : "default"}
+                    size="small"
+                    onClick={() => navigate("/planes")}
+                    sx={{ cursor: "pointer", fontWeight: 600 }}
+                  />
+                )}
                 <NotificationsDropdown />
                 <Box sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }} onClick={() => setProfileMenuOpen(!profileMenuOpen)}>
                   <Avatar alt="User" src={avatarSrc} children={userInitials} sx={{

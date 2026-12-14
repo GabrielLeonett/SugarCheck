@@ -137,6 +137,7 @@ function RootLayoutContent() {
         <Stack.Screen name="auth" />
         <Stack.Screen name="legal" />
         <Stack.Screen name="camino" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="planes" />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
         <Stack.Screen name="bitacora/glucosa" options={{ presentation: 'modal' }} />
         <Stack.Screen name="bitacora/insulina" options={{ presentation: 'modal' }} />

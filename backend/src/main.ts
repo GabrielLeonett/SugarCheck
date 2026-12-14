@@ -7,7 +7,9 @@ import helmet from 'helmet';
 //import { doubleCsrf } from 'csrf-csrf';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  // `rawBody` conserva el cuerpo sin procesar (necesario para validar la firma
+  // de los webhooks de Stripe).
+  const app = await NestFactory.create(AppModule, { rawBody: true });
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,

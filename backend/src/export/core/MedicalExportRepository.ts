@@ -10,4 +10,8 @@ export interface MedicalExportRepository {
     userId: string,
     period: MedicalExportPeriod,
   ): Promise<Result<MedicalExportData, ErrorAbstract>>;
+
+  getFirstRecordDate(
+    userId: string,
+  ): Promise<Result<Date | null, ErrorAbstract>>;
 }

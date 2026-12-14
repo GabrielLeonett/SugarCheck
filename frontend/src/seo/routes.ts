@@ -104,6 +104,13 @@ export const ROUTE_SEO: Record<string, RouteSeoEntry> = {
     path: "/perfil",
     robots: NOT_INDEXABLE,
   },
+  "/planes": {
+    title: "Planes y suscripción | SugarCheck",
+    description:
+      "Elige entre el plan Gratis y el plan Premium de SugarCheck por 2 USD al mes. Cancela cuando quieras.",
+    path: "/planes",
+    robots: NOT_INDEXABLE,
+  },
   "/completar-registro": {
     title: "Completar registro | SugarCheck",
     description: DEFAULT_DESCRIPTION,
@@ -156,6 +163,7 @@ export const ROUTE_SEO: Record<string, RouteSeoEntry> = {
 
 const PRIVATE_PREFIXES = [
   "/perfil",
+  "/planes",
   "/completar-registro",
   "/bitacora",
   "/agente",

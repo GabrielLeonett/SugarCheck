@@ -16,6 +16,7 @@ import { GlobalExceptionFilter } from './shared/infrastructure/exception-filter'
 import { TranslationService } from './shared/infrastructure/i18n/translation.service';
 import { CaminoModule } from './camino/infra/camino.module';
 import { ExportModule } from './export/infra/Nest/export.module';
+import { PaymentModule } from './payment/infra/Nest/payment.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { ExportModule } from './export/infra/Nest/export.module';
     SyncModule,
     CaminoModule,
     ExportModule,
+    PaymentModule,
   ],
   providers: [
     {

@@ -196,5 +196,10 @@
   "EXPORT_ZONE_THIGH_LEFT": "Left thigh",
   "EXPORT_ZONE_GLUTE_RIGHT": "Right glute",
   "EXPORT_ZONE_GLUTE_LEFT": "Left glute",
-  "EXPORT_INVALID_DATE_RANGE": "The date range is invalid. The start date must be before or equal to the end date"
+  "EXPORT_INVALID_DATE_RANGE": "The date range is invalid. The start date must be before or equal to the end date",
+
+  "PAYMENT_PROVIDER_NOT_CONFIGURED": "The payment provider is not configured. Please try again later",
+  "ALREADY_SUBSCRIBED": "You already have an active paid subscription",
+  "INVALID_CHECKOUT_SESSION": "The checkout session is invalid or has expired",
+  "SUBSCRIPTION_NOT_FOUND": "No subscription was found for your account"
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -18,7 +18,26 @@ export function ExportMedicalDataSection() {
 
   const [from, setFrom] = useState<Dayjs | null>(null);
   const [to, setTo] = useState<Dayjs | null>(null);
+  const [firstRecordDate, setFirstRecordDate] = useState<Dayjs | null>(null);
   const [loading, setLoading] = useState<MedicalExportFormat | null>(null);
+  const today = dayjs();
+
+  useEffect(() => {
+    let cancelled = false;
+
+    medicalExportApi
+      .getFirstRecordDate()
+      .then((date) => {
+        if (!cancelled && date) setFirstRecordDate(dayjs(date));
+      })
+      .catch(() => {
+        // Si no se puede obtener, se mantiene el límite máximo de hoy.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleDownload = async (format: MedicalExportFormat) => {
     if (from && to && from.isAfter(to, 'day')) {
@@ -58,7 +77,8 @@ export function ExportMedicalDataSection() {
               format="DD/MM/YYYY"
               value={from}
               onChange={(value) => setFrom(value)}
-              maxDate={to ? dayjs(to) : undefined}
+              minDate={firstRecordDate ?? undefined}
+              maxDate={to ? dayjs(to) : today}
             />
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }}>
@@ -68,7 +88,8 @@ export function ExportMedicalDataSection() {
               format="DD/MM/YYYY"
               value={to}
               onChange={(value) => setTo(value)}
-              minDate={from ? dayjs(from) : undefined}
+              minDate={from ? dayjs(from) : firstRecordDate ?? undefined}
+              maxDate={today}
             />
           </Grid>
           <Grid size={12}>

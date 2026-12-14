@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Platform,
   StyleSheet,
@@ -17,6 +17,7 @@ import { Fonts, Shape } from '@/constants/theme';
 import { useTheme } from '@/contexts/ThemeContext';
 import {
   exportMedicalData,
+  getMedicalExportFirstRecordDate,
   type MedicalExportFormat,
 } from '@/src/apis/exportData';
 import { showErrorAlert, showSuccessAlert } from '@/src/stores/systemAlertStore';
@@ -31,10 +32,14 @@ function ExportDateField({
   label,
   value,
   onChange,
+  minimumDate,
+  maximumDate,
 }: {
   label: string;
   value: Date | null;
   onChange: (date: Date | null) => void;
+  minimumDate?: Date;
+  maximumDate?: Date;
 }) {
   const { colors, isDark } = useTheme();
   const { i18n } = useTranslation();
@@ -100,6 +105,8 @@ function ExportDateField({
           mode="date"
           display="default"
           onChange={handleChange}
+          minimumDate={minimumDate}
+          maximumDate={maximumDate}
           themeVariant={isDark ? 'dark' : 'light'}
           accentColor={colors.primary.main}
         />
@@ -114,10 +121,36 @@ export function ExportDataCard() {
 
   const [from, setFrom] = useState<Date | null>(null);
   const [to, setTo] = useState<Date | null>(null);
+  const [firstRecordDate, setFirstRecordDate] = useState<Date | null>(null);
   const [loading, setLoading] = useState<MedicalExportFormat | null>(null);
+  const today = new Date();
+  today.setHours(23, 59, 59, 999);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getMedicalExportFirstRecordDate()
+      .then((date) => {
+        if (!cancelled) setFirstRecordDate(date);
+      })
+      .catch(() => {
+        // Si no se puede obtener, se mantiene el límite máximo de hoy.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleExport = async (format: MedicalExportFormat) => {
-    if (from && to && from.getTime() > to.getTime()) {
+    const fromDay = from
+      ? new Date(from.getFullYear(), from.getMonth(), from.getDate()).getTime()
+      : null;
+    const toDay = to
+      ? new Date(to.getFullYear(), to.getMonth(), to.getDate()).getTime()
+      : null;
+
+    if (fromDay !== null && toDay !== null && fromDay > toDay) {
       showErrorAlert(t('profile:exportInvalidRange'));
       return;
     }
@@ -151,10 +184,22 @@ export function ExportDataCard() {
 
       <View style={styles.dateRow}>
         <View style={styles.dateColumn}>
-          <ExportDateField label={t('profile:exportFrom')} value={from} onChange={setFrom} />
+          <ExportDateField
+            label={t('profile:exportFrom')}
+            value={from}
+            onChange={setFrom}
+            minimumDate={firstRecordDate ?? undefined}
+            maximumDate={to ?? today}
+          />
         </View>
         <View style={styles.dateColumn}>
-          <ExportDateField label={t('profile:exportTo')} value={to} onChange={setTo} />
+          <ExportDateField
+            label={t('profile:exportTo')}
+            value={to}
+            onChange={setTo}
+            minimumDate={from ?? firstRecordDate ?? undefined}
+            maximumDate={today}
+          />
         </View>
       </View>
 

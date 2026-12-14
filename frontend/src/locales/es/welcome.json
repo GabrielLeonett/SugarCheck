@@ -7,6 +7,7 @@
   "nav": {
     "benefits": "Beneficios",
     "how": "Cómo funciona",
+    "tutorial": "Tutorial",
     "path": "El Camino",
     "faq": "Preguntas",
     "login": "Iniciar sesión",
@@ -106,6 +107,13 @@
       "title": "Mantente en la Zona Segura",
       "description": "Sigue tus gráficas, gana insignias y comparte el progreso con tu familia."
     }
+  },
+  "tutorial": {
+    "eyebrow": "Tutorial",
+    "title": "Aprende a usar SugarCheck",
+    "subtitle": "Mira este video y descubre cómo registrar tu glucosa, tu insulina y tu peso en pocos pasos.",
+    "caption": "Video tutorial de SugarCheck",
+    "fallback": "Tu navegador no puede reproducir este video. Ábrelo con un navegador actualizado."
   },
   "guardians": {
     "eyebrow": "Para los guardianes",

@@ -31,6 +31,15 @@ export class ExportMedicalData {
     );
   }
 
+  public async getFirstRecordDate(
+    data: { userId: string },
+  ): Promise<Result<Date | null, ErrorAbstract>> {
+    const userIdRes = UserId.create(data.userId);
+    if (!userIdRes.isValid) return Result.fail(userIdRes.getError());
+
+    return this.repository.getFirstRecordDate(userIdRes.getValue().value);
+  }
+
   private buildPeriod(
     from?: string,
     to?: string,

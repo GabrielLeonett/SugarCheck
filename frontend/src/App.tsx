@@ -26,6 +26,7 @@ import CookieConsent from "./components/shared/CookieConsent";
 import PrivacyPolicy from "./features/Legal/PrivacyPolicy";
 import TermsConditions from "./features/Legal/TermsConditions";
 import CookiePolicy from "./features/Legal/CookiePolicy";
+import { PlansPage } from "./features/Payments/PlansPage";
 
 function RootRoute() {
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -82,6 +83,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="completar-registro" element={<CompleteRegistration />} />
                 <Route path="perfil" element={<Profile />} />
+                <Route path="planes" element={<PlansPage />} />
                 <Route path="bitacora">
                   <Route path="control-glucosa" element={<Glucosa />} />
                   <Route path="monitoreo-fisico" element={<PhysicalMonitoringPage />} />

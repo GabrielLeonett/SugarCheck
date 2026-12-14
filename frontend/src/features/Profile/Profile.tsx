@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
     Box,
     LinearProgress,
@@ -14,6 +15,7 @@ import {
     Switch,
     Paper,
     Modal,
+    Chip,
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,6 +46,7 @@ import { ExportMedicalDataSection } from "./components/ExportMedicalDataSection"
 import useLanguage from "../../hooks/useLanguage";
 import { useUiStore } from "../../stores/uiStore";
 import { getCaminoProgreso } from "../../apis/camino";
+import { paymentsApi, type Subscription } from "../../apis/payments";
 import yelmo_de_sabiduria from "../../assets/insigniasCamino/yelmo_de_sabiduria.png";
 import escudo_de_fibra from "../../assets/insigniasCamino/escudo_de_fribra.png";
 import lanzas from "../../assets/insigniasCamino/lanzas.png";
@@ -60,6 +63,8 @@ const insigniasCaminoPerfil = [
 
 export function Profile() {
     const { t: tp } = useLanguage("profile");
+    const { t: tPayments } = useLanguage("payments");
+    const navigate = useNavigate();
     const authUser = useAuthStore((state) => state.user);
     const authLogout = useAuthStore((state) => state.logout);
     const authRefresh = useAuthStore((state) => state.refresh);
@@ -77,6 +82,7 @@ export function Profile() {
     const [editingContact, setEditingContact] = React.useState<ContactEmergenceData | null>(null);
     const [openBasalModal, setOpenBasalModal] = React.useState(false);
     const [openCorrectionModal, setOpenCorrectionModal] = React.useState(false);
+    const [subscription, setSubscription] = React.useState<Subscription | null>(null);
 
     const {
         register: registerPersonal,
@@ -140,6 +146,7 @@ export function Profile() {
             setTotalNivelesCompletados(completados);
             setInsigniasDesbloqueadas(Math.floor(completados / 3));
         }).catch(() => { });
+        paymentsApi.getSubscription().then(setSubscription).catch(() => { });
     }, []);
 
     const onPersonalSave = async (data: ProfilePersonalData) => {
@@ -528,6 +535,30 @@ export function Profile() {
                                         </ButtonBase>
                                     </AccordionDetails>
                                 </Accordion>
+                            </AccordionDetails>
+                        </Accordion>
+
+                        <Accordion sx={{ background: "none", boxShadow: "none", "&:before": { display: "none" } }}>
+                            <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 0, borderBottom: "2px solid #3182CE", mb: 3 }}>
+                                <Typography variant="h6" sx={{ fontWeight: "bold" }}>{tPayments("profileTitle")}</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails sx={{ p: 0, mb: 4 }}>
+                                <CardBase elevation={2} sx={{ p: 3, borderRadius: 3 }}>
+                                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, mb: 1 }}>
+                                        <Typography variant="h6">
+                                            {subscription?.plan === "PREMIUM" ? tPayments("premiumName") : tPayments("freeName")}
+                                        </Typography>
+                                        {subscription?.isPremium && (
+                                            <Chip label={tPayments("currentPlan")} color="primary" size="small" />
+                                        )}
+                                    </Box>
+                                    <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
+                                        {subscription?.plan === "PREMIUM" ? tPayments("premiumTagline") : tPayments("freeTagline")}
+                                    </Typography>
+                                    <ButtonBase variant="contained" onClick={() => navigate("/planes")}>
+                                        {tPayments("viewPlans")}
+                                    </ButtonBase>
+                                </CardBase>
                             </AccordionDetails>
                         </Accordion>
 

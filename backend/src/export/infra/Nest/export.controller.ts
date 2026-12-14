@@ -28,6 +28,24 @@ export class ExportController {
     private readonly translationService: TranslationService,
   ) {}
 
+  @Get('medical-data/first-date')
+  async getFirstRecordDate(
+    @Request() req: any,
+  ): Promise<{ date: string | null }> {
+    const result = await this.exportMedicalData.getFirstRecordDate({
+      userId: req.user.sub,
+    });
+
+    if (!result.isValid) {
+      throw result.getError();
+    }
+
+    const date = result.getValue();
+    return {
+      date: date ? this.formatDateForFilename(date) : null,
+    };
+  }
+
   @Get('medical-data')
   async exportMedical(
     @Request() req: any,

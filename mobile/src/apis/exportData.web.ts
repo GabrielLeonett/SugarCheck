@@ -1,6 +1,6 @@
 import i18n from '@/src/i18n';
 import { useAuthStore } from '@/src/stores/authStore';
-import { BASE_URL } from './axios';
+import { apiPrivate, BASE_URL } from './axios';
 
 export type MedicalExportFormat = 'pdf' | 'csv';
 
@@ -29,7 +29,18 @@ function buildFilename(
 }
 
 /**
- * Descarga los datos médicos en PDF o CSV en el navegador (web).
+ * Obtiene la fecha del primer registro médico del usuario.
+ */
+export async function getMedicalExportFirstRecordDate(): Promise<Date | null> {
+  const response = await apiPrivate.get<{ date: string | null }>(
+    '/export/medical-data/first-date',
+  );
+  const date = response.data?.date;
+  return date ? new Date(`${date}T00:00:00`) : null;
+}
+
+/**
+ * Descarga los datos médicos en formato PDF o CSV en el navegador (web).
  *
  * En web no existe `expo-file-system`, así que usamos `fetch` + un enlace de
  * descarga, igual que hace la versión web del proyecto.

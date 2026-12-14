@@ -3,7 +3,7 @@ import * as Sharing from 'expo-sharing';
 
 import i18n from '@/src/i18n';
 import { useAuthStore } from '@/src/stores/authStore';
-import { BASE_URL } from './axios';
+import { apiPrivate, BASE_URL } from './axios';
 
 export type MedicalExportFormat = 'pdf' | 'csv';
 
@@ -29,6 +29,14 @@ function buildFilename(
       ? `${filters.from ?? 'inicio'}_${filters.to ?? 'hoy'}`
       : 'todo';
   return `datos-medicos-${range}-${formatStamp(new Date())}.${format}`;
+}
+
+export async function getMedicalExportFirstRecordDate(): Promise<Date | null> {
+  const response = await apiPrivate.get<{ date: string | null }>(
+    '/export/medical-data/first-date',
+  );
+  const date = response.data?.date;
+  return date ? new Date(`${date}T00:00:00`) : null;
 }
 
 /**

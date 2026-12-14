@@ -9,9 +9,9 @@ export class Peso {
   }
 
   public static create(value: number): Result<Peso, PesoInvalidoError> {
-    if (value <= 0 || value >= 700) {
+    if (value < 0.2 || value > 500) {
       return Result.fail(
-        new PesoInvalidoError('El peso debe ser mayor que 0 y menor que 700'),
+        new PesoInvalidoError('El peso debe estar entre 0,20 y 500 kg'),
       );
     }
     return Result.ok(new Peso(value));

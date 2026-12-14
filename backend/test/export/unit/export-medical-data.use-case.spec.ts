@@ -9,6 +9,7 @@ import { Result } from '../../../src/shared/result';
 
 class InMemoryMedicalExportRepository implements MedicalExportRepository {
   public readonly calls: { userId: string; period: MedicalExportPeriod }[] = [];
+  public readonly firstDateCalls: string[] = [];
 
   async getMedicalData(
     userId: string,
@@ -25,6 +26,15 @@ class InMemoryMedicalExportRepository implements MedicalExportRepository {
       insulin: [],
       imc: [],
     });
+  }
+
+  async getFirstRecordDate(
+    userId: string,
+  ): Promise<Result<Date | null, ErrorAbstract>> {
+    this.firstDateCalls.push(userId);
+    return Result.ok<Date | null, ErrorAbstract>(
+      new Date('2026-10-01T00:00:00.000Z'),
+    );
   }
 }
 
@@ -123,5 +133,21 @@ describe('ExportMedicalData UseCase', () => {
     expect(result.isValid).toBe(true);
     expect(repository.calls[0].period.from).toBeNull();
     expect(repository.calls[0].period.to).not.toBeNull();
+  });
+
+  test('obtiene la fecha del primer registro del usuario', async () => {
+    const result = await useCase.getFirstRecordDate({ userId: USER_ID });
+
+    expect(result.isValid).toBe(true);
+    expect(result.getValue()?.toISOString()).toBe(
+      '2026-10-01T00:00:00.000Z',
+    );
+  });
+
+  test('rechaza un userId inválido al buscar el primer registro', async () => {
+    const result = await useCase.getFirstRecordDate({ userId: '   ' });
+
+    expect(result.isValid).toBe(false);
+    expect(repository.firstDateCalls).toHaveLength(0);
   });
 });

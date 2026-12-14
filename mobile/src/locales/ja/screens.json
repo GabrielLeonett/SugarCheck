@@ -48,7 +48,9 @@
     "minimum": "最小",
     "maximum": "最大",
     "recentBattles": "最近の記録",
-    "viewAll": "すべて見る"
+    "viewAll": "すべて見る",
+    "freePlan": "無料プラン",
+    "premiumPlan": "プレミアムプラン"
   },
   "history": {
     "title": "履歴",
@@ -134,8 +136,8 @@
     "height": "身長 (cm)",
     "date": "日付",
     "save": "保存",
-    "invalidWeight": "0～700 kgの有効な体重を入力してください",
-    "invalidHeight": "0～280 cmの有効な身長を入力してください",
+    "invalidWeight": "0.20～500 kgの有効な体重を入力してください",
+    "invalidHeight": "25～250 cmの有効な身長を入力してください",
     "saved": "測定値を記録しました",
     "loadError": "測定値を読み込めませんでした",
     "saveError": "測定値を保存できませんでした"

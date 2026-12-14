@@ -4,14 +4,14 @@ export const monitoreoFisicoSchema = z.object({
   peso: z.string()
     .min(1, "El peso es obligatorio")
     .refine(
-      (val) => !isNaN(Number(val)) && Number(val) > 0 && Number(val) <= 500,
-      "Ingresa un peso válido (kg)",
+      (val) => !isNaN(Number(val)) && Number(val) >= 0.2 && Number(val) <= 500,
+      "Ingresa un peso válido entre 0,20 y 500 kg",
     ),
   estatura: z.string()
     .min(1, "La talla es obligatoria")
     .refine(
-      (val) => !isNaN(Number(val)) && Number(val) > 0 && Number(val) <= 300,
-      "Ingresa una talla válida (cm)",
+      (val) => !isNaN(Number(val)) && Number(val) >= 25 && Number(val) <= 250,
+      "Ingresa una talla válida entre 25 y 250 cm",
     ),
   dd: z.string()
     .min(1, "Requerido")

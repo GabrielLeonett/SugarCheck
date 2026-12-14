@@ -27,6 +27,7 @@ import { AVATARS } from '@/constants/avatars';
 import { useDashboardData } from '@/src/hooks/useDashboardData';
 import { useAuthStore } from '@/src/stores/authStore';
 import { usePreferenceConfig } from '@/src/stores/preferenceStore';
+import { useSubscriptionStore } from '@/src/stores/subscriptionStore';
 import {
   getGlucoseStatusColor,
   getRangeDominanceColor,
@@ -77,6 +78,8 @@ function HomeScreen() {
   const router = useRouter();
   const user = useAuthStore((state) => state.user);
   const profileImg = usePreferenceConfig((state) => state.preference?.profileImg);
+  const subscription = useSubscriptionStore((state) => state.subscription);
+  const loadSubscription = useSubscriptionStore((state) => state.load);
 
   const {
     ultimaLectura,
@@ -92,7 +95,12 @@ function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       refresh();
-    }, [refresh])
+      if (user) {
+        loadSubscription().catch(() => {
+          // El estado del plan se reintenta al abrir la pantalla de planes.
+        });
+      }
+    }, [refresh, user, loadSubscription])
   );
 
   const isWide = width >= 700;
@@ -183,6 +191,33 @@ function HomeScreen() {
           <ThemedText muted style={styles.subtitle}>
             {t('screens:home.todaySummary')}
           </ThemedText>
+          {subscription && (
+            <View
+              style={[
+                styles.planBadge,
+                {
+                  backgroundColor: subscription.isPremium
+                    ? colors.primary.main
+                    : colors.primary[100],
+                },
+              ]}
+            >
+              <ThemedText
+                style={[
+                  styles.planBadgeText,
+                  {
+                    color: subscription.isPremium
+                      ? colors.primary.contrastText
+                      : colors.primary[700],
+                  },
+                ]}
+              >
+                {subscription.isPremium
+                  ? t('screens:home.premiumPlan')
+                  : t('screens:home.freePlan')}
+              </ThemedText>
+            </View>
+          )}
         </View>
 
         <View style={styles.grid}>
@@ -352,6 +387,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: Fonts.medium,
   },
+  planBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 12,
+    marginTop: 8,
+  },
+  planBadgeText: { fontSize: 11, fontWeight: '700' },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

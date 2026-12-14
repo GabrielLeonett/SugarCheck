@@ -103,3 +103,8 @@ registerErrorMapping('UnsafeMedicalRequestError', { statusCode: HttpStatus.BAD_R
 registerErrorMapping('LanguageModelError', { statusCode: HttpStatus.SERVICE_UNAVAILABLE, code: 'LANGUAGE_MODEL_ERROR' });
 
 registerErrorMapping('ExportDateRangeInvalidError', { statusCode: HttpStatus.BAD_REQUEST, code: 'EXPORT_INVALID_DATE_RANGE' });
+
+registerErrorMapping('PaymentProviderNotConfiguredError', { statusCode: HttpStatus.SERVICE_UNAVAILABLE, code: 'PAYMENT_PROVIDER_NOT_CONFIGURED' });
+registerErrorMapping('AlreadySubscribedError', { statusCode: HttpStatus.CONFLICT, code: 'ALREADY_SUBSCRIBED' });
+registerErrorMapping('CheckoutSessionInvalidError', { statusCode: HttpStatus.BAD_REQUEST, code: 'INVALID_CHECKOUT_SESSION' });
+registerErrorMapping('SubscriptionNotFoundError', { statusCode: HttpStatus.NOT_FOUND, code: 'SUBSCRIPTION_NOT_FOUND' });

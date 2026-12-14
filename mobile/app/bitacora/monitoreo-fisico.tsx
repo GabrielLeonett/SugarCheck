@@ -17,6 +17,13 @@ import { imcApi, sortPhysicalRecords } from '@/src/apis/imc';
 import { showErrorAlert, showSuccessAlert } from '@/src/stores/systemAlertStore';
 import type { PhysicalRecord } from '@/src/types';
 
+const PESO_MIN = 0.2;
+const PESO_MAX = 500;
+const ESTATURA_MIN = 25;
+const ESTATURA_MAX = 250;
+
+const parseDecimal = (value: string) => Number(value.replace(',', '.'));
+
 function withAlpha(hex: string, opacity: number) {
   const alpha = Math.round(opacity * 255)
     .toString(16)
@@ -55,13 +62,13 @@ export default function MonitoreoFisicoScreen() {
   const latest = records[0];
 
   const handleSave = async () => {
-    const pesoNum = Number(peso);
-    const estaturaNum = Number(estatura);
-    if (!Number.isFinite(pesoNum) || pesoNum <= 0 || pesoNum >= 700) {
+    const pesoNum = parseDecimal(peso);
+    const estaturaNum = parseDecimal(estatura);
+    if (!Number.isFinite(pesoNum) || pesoNum < PESO_MIN || pesoNum > PESO_MAX) {
       showErrorAlert(t('screens:physicalForm.invalidWeight'));
       return;
     }
-    if (!Number.isFinite(estaturaNum) || estaturaNum <= 0 || estaturaNum >= 280) {
+    if (!Number.isFinite(estaturaNum) || estaturaNum < ESTATURA_MIN || estaturaNum > ESTATURA_MAX) {
       showErrorAlert(t('screens:physicalForm.invalidHeight'));
       return;
     }
@@ -203,7 +210,7 @@ export default function MonitoreoFisicoScreen() {
           value={peso}
           onChangeText={setPeso}
           placeholder="Ej: 70"
-          keyboardType="numeric"
+          keyboardType="decimal-pad"
         />
         <FormInput
           label={t('screens:physicalForm.height')}

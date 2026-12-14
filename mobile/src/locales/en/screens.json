@@ -48,7 +48,9 @@
     "minimum": "Min",
     "maximum": "Max",
     "recentBattles": "Latest battles",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "freePlan": "Free plan",
+    "premiumPlan": "Premium plan"
   },
   "history": {
     "title": "History",
@@ -134,8 +136,8 @@
     "height": "Height (cm)",
     "date": "Date",
     "save": "Save",
-    "invalidWeight": "Enter a valid weight between 0 and 700 kg",
-    "invalidHeight": "Enter a valid height between 0 and 280 cm",
+    "invalidWeight": "Enter a valid weight between 0.20 and 500 kg",
+    "invalidHeight": "Enter a valid height between 25 and 250 cm",
     "saved": "Measurement recorded",
     "loadError": "Could not load measurements",
     "saveError": "Could not save the measurement"

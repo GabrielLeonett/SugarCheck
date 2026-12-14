@@ -48,6 +48,13 @@ async function extractErrorMessage(error: unknown): Promise<string> {
 }
 
 export const medicalExportApi = {
+  async getFirstRecordDate(): Promise<string | null> {
+    const response = await apiPrivate.get<{ date: string | null }>(
+      '/export/medical-data/first-date',
+    );
+    return response.data?.date ?? null;
+  },
+
   async download(
     format: MedicalExportFormat,
     filters: MedicalExportFilters = {},

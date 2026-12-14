@@ -48,7 +48,9 @@
     "minimum": "Mín",
     "maximum": "Máx",
     "recentBattles": "Últimas batallas",
-    "viewAll": "Ver todas"
+    "viewAll": "Ver todas",
+    "freePlan": "Plan Gratis",
+    "premiumPlan": "Plan Premium"
   },
   "history": {
     "title": "Historial",
@@ -134,8 +136,8 @@
     "height": "Estatura (cm)",
     "date": "Fecha",
     "save": "Guardar",
-    "invalidWeight": "Ingresa un peso válido entre 0 y 700 kg",
-    "invalidHeight": "Ingresa una estatura válida entre 0 y 280 cm",
+    "invalidWeight": "Ingresa un peso válido entre 0,20 y 500 kg",
+    "invalidHeight": "Ingresa una estatura válida entre 25 y 250 cm",
     "saved": "Medición registrada",
     "loadError": "No se pudieron cargar las mediciones",
     "saveError": "No se pudo guardar la medición"

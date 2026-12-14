@@ -9,9 +9,9 @@ export class Altura {
   }
 
   public static create(value: number): Result<Altura, AlturaInvalidaError> {
-    if (value <= 0 || value >= 280) {
+    if (value < 25 || value > 250) {
       return Result.fail(
-        new AlturaInvalidaError('La altura debe ser mayor que 0 y menor que 280'),
+        new AlturaInvalidaError('La altura debe estar entre 25 y 250 cm'),
       );
     }
     return Result.ok(new Altura(value));

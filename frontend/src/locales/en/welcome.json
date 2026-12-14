@@ -7,6 +7,7 @@
   "nav": {
     "benefits": "Benefits",
     "how": "How it works",
+    "tutorial": "Tutorial",
     "path": "The Path",
     "faq": "FAQ",
     "login": "Log in",
@@ -106,6 +107,13 @@
       "title": "Stay in the Safe Zone",
       "description": "Follow your charts, earn badges and share progress with your family."
     }
+  },
+  "tutorial": {
+    "eyebrow": "Tutorial",
+    "title": "Learn how to use SugarCheck",
+    "subtitle": "Watch this video and discover how to log your glucose, insulin and weight in just a few steps.",
+    "caption": "SugarCheck video tutorial",
+    "fallback": "Your browser cannot play this video. Open it with an updated browser."
   },
   "guardians": {
     "eyebrow": "For guardians",

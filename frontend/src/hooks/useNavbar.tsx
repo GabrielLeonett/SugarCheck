@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import HomeIcon from "@mui/icons-material/Home";
 import PersonIcon from "@mui/icons-material/Person";
+import StarIcon from "@mui/icons-material/Star";
 import React from "react";
 import { ThemeContext } from "../contexts/ThemeContext";
 import type { NavItemType } from "../types/types";
@@ -31,6 +32,7 @@ export function useNavbar() {
         ]
         , icon: <MenuIcon />
     },
+    { name: t("planes"), href: "/planes", icon: <StarIcon /> },
     { name: t("perfil"), href: "/perfil", icon: <PersonIcon /> }];
 
     const handleDrawerToggle = () => {

@@ -3,14 +3,14 @@ import { IsNumber, IsNotEmpty, Min, Max } from 'class-validator';
 export class CreateImcDTO {
   @IsNumber({}, { message: 'El peso debe ser un número' })
   @IsNotEmpty({ message: 'El peso es obligatorio' })
-  @Min(0.1, { message: 'El peso debe ser mayor que 0' })
-  @Max(699, { message: 'El peso debe ser menor que 700' })
+  @Min(0.2, { message: 'El peso debe ser mayor o igual a 0,20 kg' })
+  @Max(500, { message: 'El peso debe ser menor o igual a 500 kg' })
   peso!: number;
 
   @IsNumber({}, { message: 'La altura debe ser un número' })
   @IsNotEmpty({ message: 'La altura es obligatoria' })
-  @Min(0.1, { message: 'La altura debe ser mayor que 0' })
-  @Max(279, { message: 'La altura debe ser menor que 280' })
+  @Min(25, { message: 'La altura debe ser mayor o igual a 25 cm' })
+  @Max(250, { message: 'La altura debe ser menor o igual a 250 cm' })
   altura!: number;
 
   @IsNumber({}, { message: 'El día debe ser un número' })

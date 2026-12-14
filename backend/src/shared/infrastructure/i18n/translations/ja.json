@@ -183,5 +183,10 @@
   "EXPORT_ZONE_THIGH_LEFT": "太もも（左）",
   "EXPORT_ZONE_GLUTE_RIGHT": "臀部（右）",
   "EXPORT_ZONE_GLUTE_LEFT": "臀部（左）",
-  "EXPORT_INVALID_DATE_RANGE": "日付範囲が無効です。開始日は終了日以前である必要があります"
+  "EXPORT_INVALID_DATE_RANGE": "日付範囲が無効です。開始日は終了日以前である必要があります",
+
+  "PAYMENT_PROVIDER_NOT_CONFIGURED": "決済プロバイダーが設定されていません。しばらくしてから再度お試しください",
+  "ALREADY_SUBSCRIBED": "すでに有効な有料プランに加入しています",
+  "INVALID_CHECKOUT_SESSION": "決済セッションが無効または期限切れです",
+  "SUBSCRIPTION_NOT_FOUND": "アカウントに関連するサブスクリプションが見つかりません"
 }
